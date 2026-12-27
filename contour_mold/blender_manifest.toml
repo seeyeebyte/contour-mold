@@ -1,0 +1,16 @@
+schema_version = "1.0.0"
+id = "contour_mold"
+version = "0.1.0"
+name = "Contour Mold"
+tagline = "Build a stepped base and adaptive walls for flat-back masters"
+maintainer = "Contour Mold contributors"
+type = "add-on"
+tags = ["Mesh", "3D Print"]
+blender_version_min = "5.0.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Save the printable STL parts into a ZIP at your chosen path"
+
+[build]
+paths_exclude_pattern = ["__pycache__/", "*.pyc", ".*", "*.zip"]
