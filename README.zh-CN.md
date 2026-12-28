@@ -1,26 +1,47 @@
 # Contour Mold
 
-**Blender 5.0+ 免费开源随形母模插件 · 0.1.0 测试版** · [English](README.md)
+**Blender 5.0 及以上版本适用，两个版本都免费开源** · [English](README.md)
 
-每次做硅胶模，我都得在 Blender 里沿着正模的起伏，一点点画出包住它的围壳。想省点硅胶，就得反复调间距。分好片以后，还得挪动夹耳，给夹子留出位置。
+[**下载 Studio**](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/dist/Contour-Mold-Studio-3.4.9.zip) · [**下载基础版**](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/dist/Contour-Mold-0.1.0.zip) · [看基础版操作演示](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/docs/Contour-Mold.mp4)
 
-我想，做硅胶模的朋友应该也常碰到这些事。于是我和 Codex 一起做了 Contour Mold。选中一个平背正模，就能生成带正模的底板和可拆的随形围壳。
+蝴蝶结上的一道褶子，我愿意花一下午慢慢捏。可每换一个造型，外框也得从头再画一遍。于是我用 Codex 做了这个插件，让 Blender 顺着模型生成外壳，打印前还能先看看要用多少硅胶。
 
-**[下载插件安装包](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/dist/Contour-Mold-0.1.0.zip)** · [观看演示视频](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/docs/Contour-Mold.mp4)
+## 下载哪一个？
 
-[![点击观看 Contour Mold 在 Blender 中的操作演示](docs/preview.jpg)](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/docs/Contour-Mold.mp4)
+| 版本 | 适合做什么 | Blender 侧栏 |
+| --- | --- | --- |
+| [基础版 0.1.0](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/dist/Contour-Mold-0.1.0.zip) | 蝴蝶结这类平背件。可选硅胶间距、检查内腔、导出分片外壳。 | Contour Mold |
+| [Studio 3.4.9](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/dist/Contour-Mold-Studio-3.4.9.zip) | 除了平背件，还能做立体对合模、随形双片模，支持正模中空和夹位检查。 | Contour Mold Studio |
 
-**当前是测试版。** 我用 Blender 的 Python 模块（`bpy 5.3.1`）跑了 8 种自动生成的样件，检查了几何结构和 STL 导出。这一版还没做实物打印和灌胶验证，建议先试一件小样。
+两个版本都能独立安装、离线使用，也都可以加自己的文字或图案。公开版面板为英文，下文保留了按钮原名，方便对照。
 
 ## 安装
 
-1. 下载 [Contour-Mold-0.1.0.zip](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/dist/Contour-Mold-0.1.0.zip)，保留 ZIP 格式。仓库右上角的 **Code → Download ZIP** 下载的是整份源码。
-2. 打开 Blender 的 **编辑 → 偏好设置 → 获取扩展**，点右上角菜单，选 **从磁盘安装**，再选刚才的插件安装包。
-3. 在 3D 视图按 **N**，打开侧栏里的 **Contour Mold**。如果没看到这个标签，到 **偏好设置 → 插件** 确认已启用。
+1. 从上面的链接下载所需版本的 ZIP，保持压缩包原样。绿色 **Code** 菜单下载的是整个源码包。
+2. 在 Blender 打开 **编辑 → 偏好设置 → 获取扩展**。打开右上角菜单，选 **从磁盘安装**，选择插件 ZIP。若没有显示面板，到 **偏好设置 → 插件** 确认已启用。
+3. 在物体模式选中一个封闭网格。鼠标移到 3D 视图，按 **N**，打开对应的侧栏标签，先核对毫米尺寸。模型最长边不能超过 400 mm。
 
-插件在本机运行，无需另装依赖。面板使用英文，下面保留了按钮原名，方便对照。
+## Studio 使用方法
 
-## 用自己的模型试一次
+选好模式后点 **Generate** 即可。面板推荐仅供参考，只有点 **Apply recommendation** 才会切换到推荐模式。
+
+| 模式 | 用法 |
+| --- | --- |
+| **Flat Back 平背随形** | 调整硅胶间距和外壳壁厚，正模与底板一起打印，围边分片拆卸。底部略不平可以先预览切平效果。大件可从底部掏空正模。 |
+| **Press Mold 立体对合** | 每半个正模与底板连成一件，围框默认分开打印。把围框对准底板夹紧，两边分别灌硅胶。固化后得到带凹凸定位的两半软模。默认先放料再对扣，需要浇口时再勾选 **Add casting sprue**。启用浇口后，每侧围框与底板会合为一件打印。 |
+| **Split Shell 随形双片** | 打印两块带正模的底板和两件随形硬壳，两边分别灌硅胶。成型后可以继续用硬壳托住两片薄硅胶，减少变形。 |
+
+- **检查装配。** 看分型面、倒扣、排气路径和夹子能否夹到。必要时输入手头夹子的实际尺寸。平背模式默认壳厚 2.4 mm，底板边缘厚 2.2 mm，台阶高 2.0 mm。斜面贴合和一体挡胶边有助于减少渗漏，灌胶前请试装、试漏。
+- **加自己的标志。** 展开 **Logo**，勾选 **Add a logo to the silicone**，输入文字或选择平面图形。文字可以沿边排列。生成后查看位置和读字方向。
+- **导出打印件。** 选中生成的零件，导出装有各件 STL 的 ZIP。硅胶预览保留在 Blender。打印前在切片软件里检查尺寸和接触面。
+
+目前做了数字模型检查。实际夹力、困气、漏胶和脱模情况仍需实物验证，建议先打印一套小样试灌。
+
+## 基础版使用方法
+
+[![在 Blender 中看基础版操作演示](docs/preview.jpg)](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/docs/Contour-Mold.mp4)
+
+### 用自己的模型试一次
 
 1. 在物体模式下，**选中一个封闭、有平背的网格**，核对毫米尺寸和正面朝向。
 
@@ -31,13 +52,13 @@
 4. 想换一套参数，点 **Generate New Set** 生成新的一组。原模型和之前的结果都会保留，方便对比。
 5. 选中目标组里的任一零件，导出 STL 压缩包。正模和底板合成一份 STL，每片围壳各一份。硅胶预览留在 Blender 里。切片时请再核对尺寸。
 
-## 刻上自己的标志
+### 刻上自己的标志
 
 生成前勾选 **Engrave logo on base**。选 **Custom Text** 输入文字，或选 **Object** 指定已有的填充曲线、文字或平面网格。图形应放在自身的 XY 平面上，轮廓闭合，从上方看能正读。生成时让正模保持为活动物体。
 
 插件会把图形镜像后凹刻在底板台面上，硅胶成模后就能得到正读的凸字。打印前用 **Base** 和 **Check Logo on Silicone** 核对字向。空间不足时插件会跳过标志。切片时无需再镜像。
 
-## 试装、灌胶和脱模
+### 试装、灌胶和脱模
 
 先试装，检查围壳接缝和底板能否夹紧。灌胶时保持排气孔畅通。启用 **Cast cross-shaped feet** 后，灌至齐口并刮平，槽里的硅胶和模具一起固化，翻过来就能当支脚。
 
@@ -50,7 +71,7 @@
 
 ## 从源码打包和测试
 
-在源码根目录运行以下命令。打包只用 Python 3 标准库，生成的安装包位于 `dist/Contour-Mold-0.1.0.zip`。
+在仓库根目录运行以下命令。打包只需要 Python 3 标准库，两个插件安装包都会生成到 `dist/`。
 
 ```sh
 python3 build.py
@@ -60,9 +81,10 @@ python3 build.py
 
 ```sh
 blender --background --factory-startup --python-exit-code 1 --python tests/run.py
+blender --background --factory-startup --python-exit-code 1 --python tests/studio.py
 ```
 
-在命令末尾加 `-- TinyFloret` 可快速检查一款小件。完整测试会生成 8 种样件，检查实体闭合、灌胶体积、上提模式的自动浇口和支脚落地高度，再逐个读回导出的 STL。
+基础版测试会生成 8 种样件并读回导出的 STL。只想快速检查一件，可以在第一条测试命令末尾加 `-- TinyFloret`。Studio 测试会同时加载两个插件，运行三种模式，检查 12 个导出的 STL。数字验证使用 Blender 的 Python 模块（`bpy 5.3.1`）。
 
 ## 开源许可
 
