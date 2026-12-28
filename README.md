@@ -2,7 +2,7 @@
 
 **Two free, open-source add-ons for Blender 5.0+** · [简体中文](README.zh-CN.md)
 
-[**Download Studio**](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/dist/Contour-Mold-Studio-3.4.9.zip) · [**Download Basic**](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/dist/Contour-Mold-0.1.0.zip) · [Watch the Basic demo](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/docs/Contour-Mold.mp4)
+[**Download Studio**](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/dist/Contour-Mold-Studio-3.5.0.zip) · [**Download Basic**](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/dist/Contour-Mold-0.2.0.zip) · [Watch the Basic demo](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/docs/Contour-Mold.mp4)
 
 I can spend an afternoon getting one fold of a bow just right. I’d happily skip drawing the mold box all over again every time I change the shape. So I used Codex to build a Blender tool that fits the shell around the model and estimates how much silicone I’ll need.
 
@@ -10,10 +10,16 @@ I can spend an afternoon getting one fold of a bow just right. I’d happily ski
 
 | Edition | Pick this for | Sidebar tab |
 | --- | --- | --- |
-| [Basic 0.1.0](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/dist/Contour-Mold-0.1.0.zip) | A flat-backed piece like the bow. Adjust the silicone gap, inspect the fit and export a split shell. | Contour Mold |
-| [Studio 3.4.9](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/dist/Contour-Mold-Studio-3.4.9.zip) | Flat backs plus two-part molds, hollow masters and clip clearance checks. | Contour Mold Studio |
+| [Basic 0.2.0](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/dist/Contour-Mold-0.2.0.zip) | A flat-backed piece like the bow. Adjust the silicone gap, inspect the fit and export a split shell. | Contour Mold |
+| [Studio 3.5.0](https://raw.githubusercontent.com/seeyeebyte/contour-mold/main/dist/Contour-Mold-Studio-3.5.0.zip) | Flat backs plus two-part molds, hollow masters and clip clearance checks. | Contour Mold Studio |
 
 Both downloads are free and work offline. Each ZIP works on its own. Both let you add your own text or artwork.
+
+## Language
+
+Both editions follow Blender’s interface language. English, Simplified Chinese, Traditional Chinese, Japanese, Korean, French, German and Spanish are built in. Other languages fall back to English. Choose a language under **Edit → Preferences → Interface → Translation** and enable **Interface**. Enable **Tooltips** for localized hover help.
+
+You can switch languages without regenerating a mold. Sidebar tabs keep the product name. Existing object names, custom lettering and export filenames stay unchanged.
 
 ## Install
 
@@ -23,7 +29,7 @@ Both downloads are free and work offline. Each ZIP works on its own. Both let yo
 
 ## Studio guide
 
-Pick a mode and click **Generate**. The suggested mode is optional. Only **Apply recommendation** changes your choice.
+Pick a mode and click **Generate**. The suggested mode is optional. Click **Switch to** to use the suggested mode.
 
 | Mode | How it works |
 | --- | --- |
@@ -82,9 +88,10 @@ Run the tests in a fresh Blender background process. If needed, replace `blender
 ```sh
 blender --background --factory-startup --python-exit-code 1 --python tests/run.py
 blender --background --factory-startup --python-exit-code 1 --python tests/studio.py
+blender --background --factory-startup --python-exit-code 1 --python tests/i18n.py
 ```
 
-The Basic suite checks eight generated meshes and reads back the exported STLs. Append `-- TinyFloret` to the first test command for one quick case. The Studio smoke test loads both packages, builds all three modes and checks 12 exported STLs. The checks have run with Blender’s Python module (`bpy 5.3.1`).
+The Basic suite checks eight generated meshes and reads back the exported STLs. Append `-- TinyFloret` to the first test command for one quick case. The Studio smoke test loads both packages, builds all three modes and checks 12 exported STLs. The language suite checks both ZIPs, formatted values, English fallback and registration order. The checks have run with Blender’s Python module (`bpy 5.3.1`).
 
 ## License
 
