@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Planar back trimming in millimetres, on evaluated private arrays only."""
+from . import i18n
 import bpy
 import numpy as np
 import math
@@ -141,10 +142,10 @@ class CMSTUDIO_OT_trim_check(bpy.types.Operator):
                 return np.column_stack([x,y,xx,y,xx,y+1,x,y,xx,y+1,x,y+1]).reshape(-1,2)
             _view.update(key=key(ctx,src),info=data,bg=runs(visible),face=runs(mask),size=mask.shape)
             msg=warning(data)
-            self.report({'WARNING'} if msg else {'INFO'},msg or 'Height %.2f mm · Contact ~%.0f%%'%(data['kept'],data['contact']))
+            self.report({'WARNING'} if msg else {'INFO'},i18n.tr(msg or 'Height %.2f mm · Contact ~%.0f%%'%(data['kept'],data['contact'])))
             return {'FINISHED'}
         except Exception as e:
-            self.report({'ERROR'},str(e));return {'CANCELLED'}
+            self.report({'ERROR'},i18n.tr(str(e)));return {'CANCELLED'}
 
 def controls(ctx,b,s,src):
     b.prop(s,'trim_bottom',text='Trim Base')
@@ -180,7 +181,7 @@ def draw(ctx,s):
         for tag,col in [('bg',(.29,.33,.36,1.)),('face',(.16,.82,.68,1.))]:
             plot((_view[tag]-size*.5)*k*(186./max(size))+ctr,col)
         blf.size(0,int(13*k));blf.color(0,.94,.98,1.,1.)
-        blf.position(0,42*k,252*k,0);blf.draw(0,'Green = base contact  ·  Gray = unsupported')
-        blf.position(0,42*k,31*k,0);blf.draw(0,'Trim %.2f mm     Keep %.2f mm'%(s.trim_depth,_view['info']['kept']))
+        blf.position(0,42*k,252*k,0);blf.draw(0,i18n.tr('Green = base contact  ·  Gray = unsupported'))
+        blf.position(0,42*k,31*k,0);blf.draw(0,i18n.tr('Trim %.2f mm     Keep %.2f mm'%(s.trim_depth,_view['info']['kept'])))
     finally:gpu.state.blend_set('NONE')
     return True

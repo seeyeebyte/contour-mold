@@ -6,6 +6,7 @@ import zipfile
 import struct
 import traceback
 from . import adaptive, branding, skirt
+from . import i18n
 import bpy
 import bmesh
 import numpy as np
@@ -946,26 +947,26 @@ class CMSTUDIO_OT_build(Operator):
             set_view(ctx,c,'CUT' if s.show=='STAND' and not s.support else s.show)
             s.guide=False
             if c.get('trim_data') and trim.warning(json.loads(c['trim_data'])):
-                self.report({'WARNING'},trim.warning(json.loads(c['trim_data'])))
+                self.report({'WARNING'},i18n.tr(trim.warning(json.loads(c['trim_data']))))
                 return {'FINISHED'}
             if c.get('clip_check') and json.loads(c['clip_check'])['issues']:
-                self.report({'WARNING'},'Check clip positions in the panel · '+json.loads(c['clip_check'])['issues'][0])
+                self.report({'WARNING'},i18n.tr('Check clip positions in the panel · '+json.loads(c['clip_check'])['issues'][0]))
                 return {'FINISHED'}
             if c.get('hollow_note'):
-                self.report({'WARNING'},c['hollow_note']+('. Logo skipped' if c.get('logo_skipped') else ''))
+                self.report({'WARNING'},i18n.tr(c['hollow_note']+('. Logo skipped' if c.get('logo_skipped') else '')))
                 return {'FINISHED'}
             if c.get('logo_skipped'):
-                self.report({'WARNING'},'No room for a logo on the silicone rim. Logo skipped to preserve mold size.')
+                self.report({'WARNING'},i18n.tr('No room for a logo on the silicone rim. Logo skipped to preserve mold size.'))
                 return {'FINISHED'}
             air=json.loads(c['air_result'])
             if air['drop']>air['tol']:
-                self.report({'WARNING'},'Some high points may still trap air. See the panel for details')
+                self.report({'WARNING'},i18n.tr('Some high points may still trap air. See the panel for details'))
                 return {'FINISHED'}
-            self.report({'INFO'},'%d sections  ·  ~%.1f mL silicone  ·  Vents %d'%(c['count'],c['ml'],c['port_count']-1))
+            self.report({'INFO'},i18n.tr('%d sections  ·  ~%.1f mL silicone  ·  Vents %d'%(c['count'],c['ml'],c['port_count']-1)))
             return {'FINISHED'}
         except Exception as e:
             traceback.print_exc()
-            self.report({'ERROR'},str(e))
+            self.report({'ERROR'},i18n.tr(str(e)))
             return {'CANCELLED'}
         finally:
             if ctx.window:ctx.window.cursor_set('DEFAULT')
@@ -983,7 +984,7 @@ class CMSTUDIO_OT_display(Operator):
             set_view(ctx,c,self.mode)
             return {'FINISHED'}
         except Exception as e:
-            self.report({'ERROR'},str(e))
+            self.report({'ERROR'},i18n.tr(str(e)))
             return {'CANCELLED'}
 
 class CMSTUDIO_OT_zip(Operator):
@@ -1000,19 +1001,19 @@ class CMSTUDIO_OT_zip(Operator):
             c=active_set(ctx)
             if not c:raise ValueError('Select a part of a generated set first.')
             write_stls(c,bpy.path.abspath(self.filepath))
-            self.report({'INFO'},'Exported %d STL files'%(c['count']+1+int(bool(c.get('spring_test')))))
+            self.report({'INFO'},i18n.tr('Exported %d STL files'%(c['count']+1+int(bool(c.get('spring_test'))))))
             return {'FINISHED'}
         except Exception as ex:
-            self.report({'ERROR'},str(ex));return {'CANCELLED'}
+            self.report({'ERROR'},i18n.tr(str(ex)));return {'CANCELLED'}
 
 class CMSTUDIO_PT_panel(Panel):
     bl_idname='CMSTUDIO_PT_panel'
     bl_space_type='VIEW_3D'
     bl_region_type='UI'
     bl_category='Contour Mold Studio'
-    bl_label='Contour Mold Studio   3.4.9'
+    bl_label='Contour Mold Studio   3.5.0'
     def draw(self,ctx):
-        ui=self.layout;s=ctx.scene.cmstudio;c=active_set(ctx);src=get_input(ctx)
+        ui=i18n.Layout(self.layout);s=ctx.scene.cmstudio;c=active_set(ctx);src=get_input(ctx)
         if ctx.mode!='OBJECT':
             ui.label(text='Switch to Object Mode.');return
         ui.row(align=True).prop(s,'family',expand=True)
@@ -1028,6 +1029,7 @@ from . import pair_ui,suggest_ui,trim,jaw
 classes=(CMSTUDIO_Options,jaw.CMSTUDIO_OT_clip_fix,trim.CMSTUDIO_OT_trim_check,CMSTUDIO_OT_setup,CMSTUDIO_OT_build,CMSTUDIO_OT_display,CMSTUDIO_OT_zip,CMSTUDIO_PT_panel)+pair_ui.classes+suggest_ui.classes
 
 def register():
+    i18n.register(classes)
     for cls in classes:bpy.utils.register_class(cls)
     bpy.types.Scene.cmstudio=PointerProperty(type=CMSTUDIO_Options)
     overlay.register()
@@ -1038,3 +1040,4 @@ def unregister():
     overlay.unregister()
     if hasattr(bpy.types.Scene,'cmstudio'):del bpy.types.Scene.cmstudio
     for cls in reversed(classes):bpy.utils.unregister_class(cls)
+    i18n.unregister()

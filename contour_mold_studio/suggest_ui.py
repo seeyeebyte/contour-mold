@@ -6,6 +6,7 @@ main thread after interaction settles. No RNA object or geometry is held
 across timer ticks, undo or file changes. Applying a suggestion is explicit.
 """
 import time
+from . import i18n
 import bpy
 import numpy as np
 from bpy.app.handlers import persistent
@@ -181,7 +182,7 @@ class CMSTUDIO_OT_recommend(bpy.types.Operator):
     def execute(self, ctx):
         src = _source(ctx)
         if not src:
-            self.report({'WARNING'}, 'Select the master or a generated mold set')
+            self.report({'WARNING'}, i18n.tr('Select the master or a generated mold set'))
             return {'CANCELLED'}
         if ctx.window:
             ctx.window.cursor_set('WAIT')
@@ -193,9 +194,9 @@ class CMSTUDIO_OT_recommend(bpy.types.Operator):
                 ctx.window.cursor_set('DEFAULT')
         _redraw()
         if not rec:
-            self.report({'WARNING'}, note)
+            self.report({'WARNING'}, i18n.tr(note))
             return {'CANCELLED'}
-        self.report({'INFO'}, 'Recommended · '+_NAMES[rec['mode']]+' · '+rec['reasons'][0])
+        self.report({'INFO'}, i18n.tr('Recommended · '+_NAMES[rec['mode']]+' · '+rec['reasons'][0]))
         return {'FINISHED'}
 
 
@@ -209,7 +210,7 @@ class CMSTUDIO_OT_apply_recommendation(bpy.types.Operator):
         src = _source(ctx)
         rec = _cache.get(_key(ctx, src), (None,))[0] if src else None
         if not rec:
-            self.report({'WARNING'}, 'Refresh the recommendation for this master first')
+            self.report({'WARNING'}, i18n.tr('Refresh the recommendation for this master first'))
             return {'CANCELLED'}
         s = ctx.scene.cmstudio
         s.family = rec['mode']

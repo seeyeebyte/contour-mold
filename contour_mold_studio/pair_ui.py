@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Operators and controls for the independent two-pour workflow."""
+from . import i18n
 import bpy,traceback,json
 from bpy.props import StringProperty
 from . import pair
@@ -27,10 +28,10 @@ class CMSTUDIO_OT_pair_compare(bpy.types.Operator):
             if not candidates:raise ValueError('  /  '.join(labels))
             best=min(candidates)
             s.pair_axis=best[-1]
-            self.report({'INFO'},'Projected undercuts  '+'  /  '.join(labels)+'  ·  Selected '+best[-1])
+            self.report({'INFO'},i18n.tr('Projected undercuts  '+'  /  '.join(labels)+'  ·  Selected '+best[-1]))
             return {'FINISHED'}
         except Exception as e:
-            self.report({'ERROR'},str(e));return {'CANCELLED'}
+            self.report({'ERROR'},i18n.tr(str(e)));return {'CANCELLED'}
         finally:
             if ctx.window:ctx.window.cursor_set('DEFAULT')
 
@@ -50,20 +51,20 @@ class CMSTUDIO_OT_pair_build(bpy.types.Operator):
             pair.display(ctx,c,'BOARDS' if c.get('wrapped') else 'TRAYS')
             risk=json.loads(c['risk'])
             if c.get('clip_plan') and json.loads(c['clip_plan']).get('warning'):
-                self.report({'WARNING'},json.loads(c['clip_plan'])['warning'])
+                self.report({'WARNING'},i18n.tr(json.loads(c['clip_plan'])['warning']))
             elif any(d>t for _,d,t in json.loads(c.get('fin_stats','[]'))):
-                self.report({'WARNING'},'Air may be trapped. Check the flagged half in the panel.')
-            elif risk['unknown_pct']>0:self.report({'WARNING'},'Partial projection. Check mesh closure and undercuts.')
-            elif 'Logo skipped' in c.get('mark_note',''):self.report({'WARNING'},c['mark_note'])
-            elif risk['risk_pct']>0:self.report({'WARNING'},'Possible undercuts. Review the split and pull direction.')
-            elif pair.has_feed(s) and pair.has_vents(s) and len(json.loads(c['gates']))<3:self.report({'WARNING'},'Fewer than two vents. Check the air escape path.')
-            elif c.get('wrapped'):self.report({'INFO'},'Two bases and two fitted shells ready. Check fit and print size.')
-            elif c.get('detached'):self.report({'INFO'},'Masters fused to bases. Clamp each matching frame in place before pouring silicone.')
-            else:self.report({'INFO'},'Lay both trays flat, pour separately and join the silicone halves after curing.')
+                self.report({'WARNING'},i18n.tr('Air may be trapped. Check the flagged half in the panel.'))
+            elif risk['unknown_pct']>0:self.report({'WARNING'},i18n.tr('Partial projection. Check mesh closure and undercuts.'))
+            elif 'Logo skipped' in c.get('mark_note',''):self.report({'WARNING'},i18n.tr(c['mark_note']))
+            elif risk['risk_pct']>0:self.report({'WARNING'},i18n.tr('Possible undercuts. Review the split and pull direction.'))
+            elif pair.has_feed(s) and pair.has_vents(s) and len(json.loads(c['gates']))<3:self.report({'WARNING'},i18n.tr('Fewer than two vents. Check the air escape path.'))
+            elif c.get('wrapped'):self.report({'INFO'},i18n.tr('Two bases and two fitted shells ready. Check fit and print size.'))
+            elif c.get('detached'):self.report({'INFO'},i18n.tr('Masters fused to bases. Clamp each matching frame in place before pouring silicone.'))
+            else:self.report({'INFO'},i18n.tr('Lay both trays flat, pour separately and join the silicone halves after curing.'))
             return {'FINISHED'}
         except Exception as e:
             traceback.print_exc()
-            self.report({'ERROR'},str(e));return {'CANCELLED'}
+            self.report({'ERROR'},i18n.tr(str(e)));return {'CANCELLED'}
         finally:
             if ctx.window:ctx.window.cursor_set('DEFAULT')
 
@@ -87,7 +88,7 @@ class CMSTUDIO_OT_pair_show(bpy.types.Operator):
             else:pair.display(ctx,c,self.mode)
             return {'FINISHED'}
         except Exception as e:
-            self.report({'ERROR'},str(e));return {'CANCELLED'}
+            self.report({'ERROR'},i18n.tr(str(e)));return {'CANCELLED'}
 
 class CMSTUDIO_OT_pair_export(bpy.types.Operator):
     bl_idname='cmstudio.pair_export'
@@ -103,10 +104,10 @@ class CMSTUDIO_OT_pair_export(bpy.types.Operator):
         try:
             pair.export(pair.active(ctx),bpy.path.abspath(self.filepath))
             c=pair.active(ctx)
-            self.report({'INFO'},'Exported two master bases and two separate frames.' if c.get('detached') else 'Exported two bases and two shells.' if c.get('wrapped') else 'Trays A and B exported. Print each flat.')
+            self.report({'INFO'},i18n.tr('Exported two master bases and two separate frames.' if c.get('detached') else 'Exported two bases and two shells.' if c.get('wrapped') else 'Trays A and B exported. Print each flat.'))
             return {'FINISHED'}
         except Exception as e:
-            self.report({'ERROR'},str(e));return {'CANCELLED'}
+            self.report({'ERROR'},i18n.tr(str(e)));return {'CANCELLED'}
 
 classes=(CMSTUDIO_OT_pair_compare,CMSTUDIO_OT_pair_build,CMSTUDIO_OT_pair_show,CMSTUDIO_OT_pair_export)
 

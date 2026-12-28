@@ -15,7 +15,7 @@ def source(ctx,b,s,c,src):
         return False
     dims=np.ptp(np.array([tuple(src.matrix_world@Vector(t)) for t in src.bound_box]),axis=0)
     fac=scale_mm(ctx,s,max(dims))
-    b.label(text=src.name,icon='MESH_DATA')
+    b.label(text=src.name,translate=False,icon='MESH_DATA')
     b.label(text='%.1f × %.1f × %.1f mm'%tuple(dims*fac))
     if max(dims)*fac>260:b.label(text='Master over 260 mm. Check your print bed',icon='ERROR')
     return True

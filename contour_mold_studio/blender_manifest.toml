@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "contour_mold_studio"
-version = "3.4.9"
+version = "3.5.0"
 name = "Contour Mold Studio"
 tagline = "Build fitted silicone mold shells, press molds and split jackets"
 maintainer = "Contour Mold contributors"

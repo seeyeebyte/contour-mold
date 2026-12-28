@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Clip opening limits. All values in mm. Never resize the positive or base."""
 import math
+from . import i18n
 import bpy
 from . import clipfit
 
@@ -93,11 +94,11 @@ class CMSTUDIO_OT_clip_fix(bpy.types.Operator):
         q=state(s,wrap) if s.family in ('SINGLE','WRAP') else None
         value=q and q['bad'] and q[self.mode.lower()]
         if not value:
-            self.report({'WARNING'},'This adjustment is unnecessary or unavailable for the current settings')
+            self.report({'WARNING'},i18n.tr('This adjustment is unnecessary or unavailable for the current settings'))
             return {'CANCELLED'}
         if self.mode=='SIZE':
             setattr(s,'wrap_clip_size' if wrap else 'clip_size',value)
         else:
             setattr(s,'wrap_thick' if wrap else 'ear_t',value)
-        self.report({'INFO'},'Clip settings updated. Generate a new set to apply.')
+        self.report({'INFO'},i18n.tr('Clip settings updated. Generate a new set to apply.'))
         return {'FINISHED'}
