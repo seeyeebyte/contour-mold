@@ -20,7 +20,7 @@ import bpy
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / "dist" / "Contour-Mold-Studio-3.4.9.zip"
+ARCHIVE = ROOT / "dist" / "Contour-Mold-Studio-3.5.0.zip"
 
 
 def check(condition, message):
@@ -110,7 +110,7 @@ def main():
         folder = Path(tmp)
         with ZipFile(ARCHIVE) as archive:
             manifest = tomllib.loads(archive.read("blender_manifest.toml").decode())
-            check(manifest["id"] == "contour_mold_studio" and manifest["version"] == "3.4.9",
+            check(manifest["id"] == "contour_mold_studio" and manifest["version"] == "3.5.0",
                   "Wrong Studio release")
             check(not any(Path(n).name == "marks.npz" for n in archive.namelist()), "Bundled logo asset")
             archive.extractall(folder / manifest["id"])
