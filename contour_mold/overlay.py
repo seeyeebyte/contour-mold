@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Read-only viewport plan. No scene geometry is created by this guide."""
+from . import i18n
 import bpy, math
 import numpy as np
 from .split import _mm_vec,_mm_tab,get_angles
@@ -51,7 +52,7 @@ def draw():
         plot(np.r_[p,p[:1]]*v+center,c)
     def text(x,y,words,fsize=13):
         blf.size(0,round(fsize*zoom));blf.color(0,.94,.98,1,1)
-        blf.position(0,x,y,0);blf.draw(0,words)
+        blf.position(0,x,y,0);blf.draw(0,i18n.tr(words))
     try:
         gpu.state.blend_set('ALPHA')
         plot(np.array([[49,24],[303,24],[303,304],[49,24],[303,304],[49,304]])*zoom,(.025,.064,.073,.94),'TRIS')

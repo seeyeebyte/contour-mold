@@ -6,6 +6,7 @@ import zipfile
 import struct
 import traceback
 from . import adaptive, branding, localmark
+from . import i18n
 import bpy
 import bmesh
 import numpy as np
@@ -745,13 +746,13 @@ class CM31_OT_build(Operator):
             set_view(ctx,c,'CUT' if s.show=='STAND' and not s.support else s.show)
             s.guide=False
             if c.get('logo_skipped'):
-                self.report({'WARNING'},'No room for a logo on the silicone rim. Logo skipped to preserve mold size.')
+                self.report({'WARNING'},i18n.tr('No room for a logo on the silicone rim. Logo skipped to preserve mold size.'))
                 return {'FINISHED'}
-            self.report({'INFO'},'%d sections  ·  ~%.1f mL silicone  ·  Vents %d'%(c['count'],c['ml'],c['port_count']-1))
+            self.report({'INFO'},i18n.tr('%d sections  ·  ~%.1f mL silicone  ·  Vents %d'%(c['count'],c['ml'],c['port_count']-1)))
             return {'FINISHED'}
         except Exception as e:
             traceback.print_exc()
-            self.report({'ERROR'},str(e))
+            self.report({'ERROR'},i18n.tr(str(e)))
             return {'CANCELLED'}
         finally:
             if ctx.window:ctx.window.cursor_set('DEFAULT')
@@ -769,7 +770,7 @@ class CM31_OT_display(Operator):
             set_view(ctx,c,self.mode)
             return {'FINISHED'}
         except Exception as e:
-            self.report({'ERROR'},str(e))
+            self.report({'ERROR'},i18n.tr(str(e)))
             return {'CANCELLED'}
 
 class CM31_OT_zip(Operator):
@@ -786,10 +787,10 @@ class CM31_OT_zip(Operator):
             c=active_set(ctx)
             if not c:raise ValueError('Select a part of a generated set first.')
             write_stls(c,bpy.path.abspath(self.filepath))
-            self.report({'INFO'},'Exported %d STL files'%(c['count']+1))
+            self.report({'INFO'},i18n.tr('Exported %d STL files'%(c['count']+1)))
             return {'FINISHED'}
         except Exception as ex:
-            self.report({'ERROR'},str(ex));return {'CANCELLED'}
+            self.report({'ERROR'},i18n.tr(str(ex)));return {'CANCELLED'}
 
 class CM31_PT_panel(Panel):
     bl_idname='CM31_PT_panel'
@@ -798,7 +799,7 @@ class CM31_PT_panel(Panel):
     bl_category='Contour Mold'
     bl_label='Contour Mold'
     def draw(self,ctx):
-        ui=self.layout;s=ctx.scene.cm31;c=active_set(ctx);src=get_input(ctx)
+        ui=i18n.Layout(self.layout);s=ctx.scene.cm31;c=active_set(ctx);src=get_input(ctx)
         if ctx.mode!='OBJECT':
             ui.label(text='Switch to Object Mode.');return
         header=ui.box()
@@ -861,7 +862,7 @@ class CM31_PT_panel(Panel):
         if src is None or src.type!='MESH':
             ui.label(text='Select a closed, flat-backed mesh',icon='MESH_DATA')
             return
-        ui.label(text='Master  ·  '+src.name,icon='MESH_DATA')
+        ui.label(text=i18n.tr('Master  ·  ')+src.name,translate=False,icon='MESH_DATA')
         dims=np.ptp(np.array([tuple(src.matrix_world @ Vector(t)) for t in src.bound_box]),axis=0);fac=scale_mm(ctx,s,max(dims))
         ui.label(text='%.1f × %.1f × %.1f mm'%tuple(fac*dims))
         ui.prop(s,'unit')
@@ -911,6 +912,7 @@ class CM31_PT_panel(Panel):
 classes=(CM31_Options,CM31_OT_setup,CM31_OT_build,CM31_OT_display,CM31_OT_zip,CM31_PT_panel)
 
 def register():
+    i18n.register(classes)
     for cls in classes:bpy.utils.register_class(cls)
     bpy.types.Scene.cm31=PointerProperty(type=CM31_Options)
     overlay.register()
@@ -919,3 +921,4 @@ def unregister():
     overlay.unregister()
     if hasattr(bpy.types.Scene,'cm31'):del bpy.types.Scene.cm31
     for cls in reversed(classes):bpy.utils.unregister_class(cls)
+    i18n.unregister()
